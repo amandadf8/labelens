@@ -335,7 +335,12 @@ detectButton.addEventListener("click", async () => {
     const payload = await predictSymbol(
       capturedFile,
       confidence,
-      $("force-plastic").checked
+      $("force-plastic").checked,
+      (message) => {
+        if (requestId === latestRequestId) {
+          $("result-status").textContent = message;
+        }
+      }
     );
     if (requestId === latestRequestId) renderDetectionResults(payload);
   } catch (error) {
@@ -370,16 +375,20 @@ $("scan-again").addEventListener("click", () => {
 
 async function updateBackendStatus() {
   const status = $("backend-status");
+  const showWaking = () => {
+    status.classList.remove("online", "offline");
+    status.lastChild.textContent = "Backend sedang diaktifkan";
+  };
   try {
-    await checkBackend();
+    await checkBackend(showWaking);
     status.classList.add("online");
     status.classList.remove("offline");
     status.lastChild.textContent = "Backend terhubung";
-    await getSymbols();
+    await getSymbols(showWaking);
   } catch {
     status.classList.add("offline");
     status.classList.remove("online");
-    status.lastChild.textContent = "Backend tidak terhubung";
+    status.lastChild.textContent = "Backend belum merespons";
   }
 }
 

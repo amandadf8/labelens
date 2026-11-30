@@ -55,3 +55,27 @@ Gambar diproses dengan deteksi YOLO pada ukuran 960 dan confidence default 0.25.
 - Model tidak membaca angka dari simbol PAO.
 - Fallback plastik adalah kemungkinan klasifikasi, bukan deteksi simbol yang terkonfirmasi.
 - Hanya simbol yang tersedia pada model dan `meaning.json` yang dapat dilaporkan.
+
+## Deployment Render Free dan Vercel
+
+`backend/inference.py` tetap menjadi engine lokal berbasis Ultralytics. Untuk Render,
+`render.yaml` memilih `INFERENCE_ENGINE=onnx` dan memakai `requirements-render.txt`;
+engine ONNX menggunakan CPU saja, satu worker, satu inference aktif, dan satu thread
+intra-op secara default. `best_cls.onnx` diekspor dari `best_cls.pt`; kedua bobot
+PyTorch asli tetap tersedia untuk development lokal.
+
+Model deteksi ONNX yang tersedia memakai input statis `1x3x960x960`, sehingga inference
+ONNX memakai letterbox persegi. Untuk menyamakan perbandingan dengan PyTorch gunakan
+`rect=False`; inferensi PyTorch default dengan letterbox persegi panjang dapat memberi
+bbox atau confidence sedikit berbeda pada gambar non-persegi.
+
+Di Render, gunakan konfigurasi Blueprint dari `render.yaml` (root directory
+`backend`, instance Free). Isi `ALLOWED_ORIGINS` dengan origin frontend Vercel yang
+sebenarnya, misalnya `https://labelens.vercel.app` tanpa path atau slash akhir.
+Health check menggunakan `/health`.
+
+Di Vercel, atur environment variable `VITE_API_URL` ke URL layanan Render, misalnya
+`https://labelens-backend.onrender.com`. Frontend tetap memakai
+`http://127.0.0.1:8000` sebagai fallback development dan akan memberi tahu pengguna
+serta mencoba ulang ketika layanan Render sedang cold start. Variabel
+`VITE_API_BASE_URL` lama masih didukung untuk kompatibilitas.

@@ -4,3 +4,7 @@ opencv-python-headless
 fastapi
 uvicorn[standard]
 python-multipart
+onnxruntime
+onnx
+onnxslim
+Pillow
