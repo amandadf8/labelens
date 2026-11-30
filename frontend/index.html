@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5ede0" />
+  <meta name="description" content="Kenali simbol pada produk sehari-hari bersama Labelens." />
+  <title>Labelens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="store-world" aria-hidden="true"></div>
+  <div class="world-wash" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a class="brand" href="#home" aria-label="Labelens beranda">
+      <span class="brand-icon">◎</span>labelens<span class="brand-dot">.</span>
+    </a>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav class="nav-menu" id="nav-menu" aria-label="Navigasi utama">
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang</a>
+      <a href="#how-it-works">Cara Kerja</a>
+    </nav>
+    <button class="primary-btn nav-cta js-open-scanner" type="button">Mulai Scan <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> LABELENS EVERYDAY STORE</p>
+        <h1>Kenali Simbol,<br><em>Pahami Produkmu.</em></h1>
+        <p class="hero-intro">Pahami simbol pada produk sehari-hari dengan bantuan pengenalan gambar dan penjelasan yang mudah dimengerti.</p>
+        <div class="hero-actions">
+          <button class="primary-btn js-open-scanner" type="button">Mulai Scan <span>↗</span></button>
+        </div>
+        <div class="model-facts" aria-label="Ringkasan kemampuan model">
+          <div><strong>24</strong><span>kelas simbol</span></div>
+          <div><strong>4</strong><span>kategori</span></div>
+          <div><strong>8</strong><span>kelas klasifikasi</span></div>
+        </div>
+        <p class="facts-note">Klasifikasi plastik termasuk kelas <code>8_no_plastic</code>.</p>
+      </div>
+      <div class="hero-caption"><span>EVERYDAY STORE</span></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark" aria-hidden="true">◎</div>
+      <div class="about-copy">
+        <p class="eyebrow">TENTANG LABELENS</p>
+        <h2>Informasi kecil.<br><em>Manfaat setiap hari.</em></h2>
+        <p>Labelens membantu mengenali simbol perawatan pakaian, kosmetik, penanganan kemasan, dan daur ulang—agar informasi pada produk lebih mudah dipahami.</p>
+        <div class="category-list" aria-label="Kategori simbol">
+          <span>Laundry & Clothing Care</span>
+          <span>Packaging & Handling</span>
+          <span>Skincare & Cosmetics</span>
+          <span>Recycling</span>
+        </div>
+      </div>
+      <div class="about-index"><span>24</span><p>kelas simbol<br>dalam 4 kategori</p></div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="how-copy">
+        <p class="eyebrow">CARA KERJA</p>
+        <h2>Dari gambar<br><em>menjadi pemahaman.</em></h2>
+        <p>Labelens menggunakan model YOLO untuk mendeteksi simbol dan mengklasifikasikan jenis plastik saat tersedia.</p>
+      </div>
+      <div class="process-list">
+        <article class="process-step"><span class="process-number">01</span><div><h3>Ambil gambar</h3><p>Gunakan kamera atau unggah foto label produk.</p></div><span class="process-icon">◎</span></article>
+        <article class="process-step"><span class="process-number">02</span><div><h3>Kenali simbol</h3><p>Model deteksi menandai simbol yang didukung beserta lokasinya.</p></div><span class="process-icon">⌗</span></article>
+        <article class="process-step"><span class="process-number">03</span><div><h3>Pahami artinya</h3><p>Lihat arti simbol dan hasil klasifikasi plastik bila tersedia.</p></div><span class="process-icon">↗</span></article>
+        <p class="model-limit">Jika detektor tidak menemukan simbol, klasifikasi plastik seluruh gambar hanya ditampilkan sebagai kemungkinan.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog class="scanner-modal" id="scanner-modal" aria-modal="true" aria-labelledby="scanner-title">
+    <div class="scanner-modal-content">
+      <button class="scanner-close" id="scanner-close" type="button" aria-label="Tutup LabelScan Station">×</button>
+      <header class="scanner-modal-header">
+        <p class="eyebrow">LABELSCAN STATION</p>
+        <h2 id="scanner-title">Scan. Kenali. Pahami.</h2>
+        <p>Ambil foto atau unggah gambar label untuk melihat simbol dan artinya.</p>
+        <div class="backend-status" id="backend-status"><span class="status-dot"></span>Memeriksa koneksi backend...</div>
+      </header>
+
+      <div class="scanner-workspace">
+        <div class="scanner-input">
+          <div class="camera-frame">
+            <video id="camera" autoplay playsinline muted></video>
+            <img id="image-preview" alt="Pratinjau gambar atau hasil deteksi simbol" />
+            <div id="camera-placeholder"><div class="camera-icon">◎</div><p>Unggah foto atau buka kamera untuk memulai</p></div>
+            <div class="scan-target" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="scan-line" aria-hidden="true"></div>
+          </div>
+          <div class="scanner-actions">
+            <button class="primary-btn" id="open-camera" type="button">Buka Kamera</button>
+            <button class="outline-btn" id="capture-image" type="button">Ambil Foto</button>
+            <button class="outline-btn" id="upload-image" type="button">Unggah Foto</button>
+            <input type="file" id="file-input" accept="image/*" hidden />
+            <canvas id="capture-canvas" hidden></canvas>
+          </div>
+          <div class="scan-settings">
+            <label for="confidence-input">Confidence minimum <span id="confidence-value">25%</span></label>
+            <input id="confidence-input" type="range" min="10" max="90" value="25" step="5" />
+            <label class="force-plastic"><input id="force-plastic" type="checkbox" /><span>Mode close-up plastik</span></label>
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-heading"><div><p class="eyebrow">HASIL PEMINDAIAN</p><h3 id="result-title">Siap memindai label</h3></div><span class="result-count" id="result-count">—</span></div>
+          <div class="result-status" id="result-status">Menunggu gambar</div>
+          <div class="result-content" id="result-description"><div class="result-empty"><span>✳</span><p>Deteksi, arti simbol, dan confidence akan muncul di sini.</p></div></div>
+          <button class="primary-btn" id="detect-btn" type="button">Identifikasi Simbol <span>→</span></button>
+          <button class="scan-again" id="scan-again" type="button" hidden>Scan gambar lain ↻</button>
+          <p class="scanner-note">Hasil model bersifat informatif. Selalu periksa petunjuk resmi pada produk.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-icon">◎</span>labelens<span class="brand-dot">.</span></a>
+    <p>Kenali simbol. Pahami produkmu.</p>
+    <a href="#home">Kembali ke atas ↑</a>
+    <small>© Labelens — Everyday Store</small>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
